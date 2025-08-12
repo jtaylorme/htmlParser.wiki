@@ -1,18 +1,4 @@
-<head>
-<meta charset="utf-8">
-<title>htmlParser — Documentation</title>
-<style>
-body { font-family: Arial, Helvetica, sans-serif; line-height:1.5; padding:22px; }
-h1 { text-align:center; }
-h2 { color:#1a4b72; }
-pre { background:#f4f4f4; padding:10px; border-radius:6px; overflow:auto; }
-code { background:#eee; padding:2px 4px; border-radius:4px; }
-.section { margin-bottom:24px; }
-.note { background:#fff8d6; padding:10px; border-left:4px solid #f0c000; }
-.badge { display:inline-block; padding:2px 8px; background:#2b91af; color:white; border-radius:4px; font-size:0.9em; }
-.small { font-size:0.9em; color:#444; }
-</style>
-</head>
+
 <body>
 <h1>htmlParser — API Documentation</h1>
 <p class="small">&nbsp;</p>
