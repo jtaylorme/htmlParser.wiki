@@ -83,13 +83,7 @@ for (auto &li : lis) {
   <p>Public wrapper that returns a vector of all descendant elements whose tag name matches <code>name</code> (case-insensitive via <code>_stricmp</code> in the implementation). Delegates to the private recursive helper.</p>
 
   <h4><code>SelectElement(const std::string&amp; rule, std::vector&lt;shared_ptr&lt;HtmlElement&gt;&gt;&amp; result)</code></h4>
-  <p><strong>Purpose:</strong> A lightweight XPath-like selector. The implementation supports:
-    <ul>
-      <li>leading <code>/</code> and <code>//</code> rules</li>
-      <li>attribute tests prefixed with <code>@</code></li>
-      <li>simple equality and inequality <code>= / !=</code> inside bracketed expressions</li>
-      <li>negation with <code>!</code> and class membership semantics for <code>class</code></li>
-    </ul>
+  <p><strong>Purpose:</strong> A lightweight XPath-like selector.  See above under HtmlDocument Methods for more information.
   </p>
   <p><strong>Notes:</strong> This is a bespoke, simplified selector engine — consult the implementation before relying on complex XPath features.</p>
 
@@ -163,14 +157,10 @@ for (auto &li : lis) {
   <p>Delegates to analogous methods on the root element.</p>
 
   <h4><code>SelectElement(const std::string&amp; rule, std::vector&lt;shared_ptr&lt;HtmlElement&gt;&gt;&amp; result)</code></h4>
-  <p>Runs the lightweight selector starting from the root's children.</p>
+  <p></p>
 
 
-<font FACE="Times New Roman" SIZE="5"><b>
-<p ALIGN="CENTER">xPath-like Rule Options </p>
-</b></font><font SIZE="3">
-<p ALIGN="LEFT"></p>
-<p ALIGN="LEFT">I have created a very strict rule structure but one which should 
+<p ALIGN="LEFT">A very strict rule structure but one which should 
 rarely, if ever, keep you from accomplishing what is needed.</p>
 <p ALIGN="LEFT"></p>
 <p ALIGN="LEFT">1. All rules must start with / or //</p>
@@ -296,9 +286,6 @@ plans are in place to add it.</p>
 		<p ALIGN="LEFT">&lt;div class=&quot;mylogin bold&quot;&gt;.</font></td>
 	</tr>
 </table>
-<font SIZE="3">
-<p ALIGN="LEFT"></p>
-</font>
 
 
 
@@ -364,7 +351,7 @@ node->SetInnerHTML(newDoc->GetRoot());</code></pre>
     <li><strong>HtmlDocument::InnerHTML bug:</strong> as noted above, the implementation recursively calls itself. Replace <code>return InnerHTML();</code> with <code>return root_->InnerHTML();</code>.</li>
     <li><strong>Thread-safety:</strong> The parser and DOM are not thread-safe — shared_ptr is used for convenience but concurrent modifications will require synchronization.</li>
     <li><strong>Encoding:</strong> The parser treats input as raw bytes and uses <code>std::string</code> — it does not perform character-set conversions. Use UTF-8 input consistently.</li>
-    <li><strong>Selector language:</strong> <code>SelectElement</code> implements a custom selector parser that is not full XPath — treat it as convenient but limited.</li>
+    <li><strong>Selector language:</strong> <code>SelectElement</code> implements a custom selector parser that is not full XPath but covers the most common needs.</li>
   </ul>
 </div>
 
