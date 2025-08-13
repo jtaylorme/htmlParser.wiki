@@ -165,6 +165,144 @@ for (auto &li : lis) {
   <h4><code>SelectElement(const std::string&amp; rule, std::vector&lt;shared_ptr&lt;HtmlElement&gt;&gt;&amp; result)</code></h4>
   <p>Runs the lightweight selector starting from the root's children.</p>
 
+
+<font FACE="Times New Roman" SIZE="5"><b>
+<p ALIGN="CENTER">xPath-like Rule Options </p>
+</b></font><font SIZE="3">
+<p ALIGN="LEFT"></p>
+<p ALIGN="LEFT">I have created a very strict rule structure but one which should 
+rarely, if ever, keep you from accomplishing what is needed.</p>
+<p ALIGN="LEFT"></p>
+<p ALIGN="LEFT">1. All rules must start with / or //</p>
+<p ALIGN="LEFT">2. The second token in the rule should be a tagName or * (all 
+tags) Example: //DIV</p>
+<p ALIGN="LEFT">3. The next part, if provided must be enclosed in brackets []</p>
+<p ALIGN="LEFT">4. Within brackets the contents will look something like @id = 
+'item' or contains(@id,&quot;it&quot;) or text(contains,&quot;Jacket&quot;)</p>
+<p ALIGN="LEFT"></p>
+<p ALIGN="LEFT">5. This currently doesn't support !. That is, negation. But 
+plans are in place to add it.</p>
+<p ALIGN="LEFT"></p>
+<p ALIGN="LEFT">&nbsp;</p>
+</font>
+<table CELLSPACING="0" BORDER="0" CELLPADDING="2" WIDTH="1384" DIR="LTR">
+	<tr>
+		<td WIDTH="17%" VALIGN="MIDDLE"><font FACE="Times New Roman"><b>
+		<p ALIGN="CENTER">Rule Syntax</b></font></td>
+		<td WIDTH="42%" VALIGN="MIDDLE"><font FACE="Times New Roman"><b>
+		<p ALIGN="CENTER">Description</b></font></td>
+		<td WIDTH="16%" VALIGN="MIDDLE"><font FACE="Times New Roman"><b>
+		<p ALIGN="CENTER">Example</b></font></td>
+		<td WIDTH="25%" VALIGN="MIDDLE"><font FACE="Times New Roman"><b>
+		<p ALIGN="CENTER">Matches</b></font></td>
+	</tr>
+	<tr>
+		<td WIDTH="17%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">/tag</font></td>
+		<td WIDTH="42%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">Selects direct child elements </font>
+		<font FACE="Times New Roman" COLOR="#008000"><b>(keep this thought on 
+		all rules starting with &quot;/&quot;)</b></font><font FACE="Times New Roman"> 
+		with a given tag name starting at the <b>document</b> root level. More 
+		useful for XML.</font></td>
+		<td WIDTH="16%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">/div</font></td>
+		<td WIDTH="25%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">All &lt;div&gt; elements that are children.</font></td>
+	</tr>
+	<tr>
+		<td WIDTH="17%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">//tag</font></td>
+		<td WIDTH="42%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">Selects all descendants with a given tag name (recursive 
+		search)</font><font FACE="Times New Roman" COLOR="#008000"><b>(keep this 
+		thought on all rules with &quot;//&quot;)</b></font><font FACE="Times New Roman">. 
+		Normally would use this &quot;//&quot; over &quot;/&quot;.</font></td>
+		<td WIDTH="16%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">//span</font></td>
+		<td WIDTH="25%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">All &lt;span&gt; elements anywhere in descendants.</font></td>
+	</tr>
+	<tr>
+		<td WIDTH="17%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">/*</font></td>
+		<td WIDTH="42%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">Wildcard — matches any tag name. </font></td>
+		<td WIDTH="16%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">/*</font></td>
+		<td WIDTH="25%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">All immediate children from current context.</font></td>
+	</tr>
+	<tr>
+		<td WIDTH="17%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">//*</font></td>
+		<td WIDTH="42%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">Wildcard — matches any tag name in descendants.</font></td>
+		<td WIDTH="16%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">//*</font></td>
+		<td WIDTH="25%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">All descendants from current context.</font></td>
+	</tr>
+	<tr>
+		<td WIDTH="17%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">//tag[@attr='value']</font></td>
+		<td WIDTH="42%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">Matches elements with a specific attribute equal to 
+		value.</font></td>
+		<td WIDTH="16%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">/a[@href='index.html']</font></td>
+		<td WIDTH="25%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">&lt;a href=&quot;index.html&quot;&gt;.</font></td>
+	</tr>
+	<tr>
+		<td WIDTH="17%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">//tag[@class='value']</font></td>
+		<td WIDTH="42%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">Matches elements if class in class list equals specific 
+		value. </font></td>
+		<td WIDTH="16%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">/div[@class='highlight']</font></td>
+		<td WIDTH="25%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">&lt;div class=&quot;highlight bold&quot;&gt;.</font></td>
+	</tr>
+	<tr>
+		<td WIDTH="17%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">//tag[contains(@attr,'substring')]</font></td>
+		<td WIDTH="42%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">Matches if attribute contains substring </font></td>
+		<td WIDTH="16%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">/div[contains(@class,'login')]</font></td>
+		<td WIDTH="25%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">&lt;div class=&quot;mylogin bold&quot;&gt;.</font></td>
+	</tr>
+	<tr>
+		<td WIDTH="17%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">//tag[starts-with(@attr,'prefix')]</font></td>
+		<td WIDTH="42%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">Matches if attribute starts with prefix</font></td>
+		<td WIDTH="16%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">/div[starts-with(@class,'bo')]</font></td>
+		<td WIDTH="25%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">&lt;div class=&quot;mylogin bold&quot;&gt;.</font></td>
+	</tr>
+	<tr>
+		<td WIDTH="17%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">//tag[ends-with(@attr,'suffix')]</font></td>
+		<td WIDTH="42%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">Matches if attribute ends with suffix</font></td>
+		<td WIDTH="16%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">/div[ends-with(@class,'ld')]</font></td>
+		<td WIDTH="25%" VALIGN="MIDDLE"><font FACE="Times New Roman">
+		<p ALIGN="LEFT">&lt;div class=&quot;mylogin bold&quot;&gt;.</font></td>
+	</tr>
+</table>
+<font SIZE="3">
+<p ALIGN="LEFT"></p>
+</font>
+
+
+
+
   <h4><code>OuterHTML(), InnerHTML(), text()</code></h4>
   <p>Return document-level serialized HTML and text. <strong>Note:</strong> There is a bug in the header: <code>InnerHTML()</code> in the header calls itself recursively (returns <code>InnerHTML()</code>) which produces infinite recursion. It should call <code>root_->InnerHTML()</code> or <code>root_->HtmlStylize(...)</code>. Fix this if you use <code>InnerHTML()</code>.</p>
 </div>
