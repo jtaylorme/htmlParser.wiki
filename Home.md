@@ -83,7 +83,7 @@ for (auto &li : lis) {
   <p>Public wrapper that returns a vector of all descendant elements whose tag name matches <code>name</code> (case-insensitive via <code>_stricmp</code> in the implementation). Delegates to the private recursive helper.</p>
 
   <h4><code>SelectElement(const std::string&amp; rule, std::vector&lt;shared_ptr&lt;HtmlElement&gt;&gt;&amp; result)</code></h4>
-  <p><strong>Purpose:</strong> A lightweight XPath-like selector.  See above under HtmlDocument Methods for more information.
+  <p><strong>Purpose:</strong> A lightweight XPath-like selector.  See below under HtmlDocument Methods for more information.
   </p>
   <p><strong>Notes:</strong> This is a bespoke, simplified selector engine — consult the implementation before relying on complex XPath features.</p>
 
